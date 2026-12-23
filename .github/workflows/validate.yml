@@ -46,6 +46,24 @@ jobs:
         run: |
           python -c "import json; json.load(open('hacs.json'))"
 
+  tests:
+    runs-on: ubuntu-latest
+    name: Unit tests
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run the tests
+        run: pytest -v
+
   hassfest:
     runs-on: ubuntu-latest
     name: Hassfest Validation
