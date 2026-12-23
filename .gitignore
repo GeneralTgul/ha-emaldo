@@ -4,7 +4,6 @@ __pycache__/
 .env
 *.log
 TODO.md
-tests/
 *Zone.Identifier
 docs/issues/
 docs/plans/
